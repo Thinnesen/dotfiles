@@ -57,7 +57,7 @@ uv "headroom-ai[all]"
 # --- Windows apps via winget: applied only under WSL, skipped on macOS/Linux ---
 winget "Claude", id: "Anthropic.Claude"
 winget "Git", id: "Git.Git"
-winget "Python Launcher", id: "Python.Launcher"
+wiget "Python Launcher", id: "Python.Launcher"
 winget "uv", id: "astral-sh.uv"
 npm "bun"
 npm "chrome-devtools-axi"
