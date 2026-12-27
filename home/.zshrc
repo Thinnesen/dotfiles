@@ -11,6 +11,11 @@ for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbr
   fi
 done
 unset _brew
+# `brew shellenv` exports FPATH, which holds zsh's versioned Cellar dir. Long-lived
+# parents (herdr server, old terminals) would pass a deleted dir to new shells after
+# a zsh upgrade. Stop exporting it, drop missing dirs, add the unversioned dir last.
+typeset +x FPATH
+fpath=(${^fpath}(N-/) $HOMEBREW_PREFIX/share/zsh/functions(N-/))
 
 # --- PATH ---
 # /usr/local/bin before brew: Automic Vault's hardened stubs (npm, ...) live there
