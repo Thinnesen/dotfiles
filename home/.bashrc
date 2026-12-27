@@ -147,4 +147,4 @@ alias vi="nvim"
 
 # Ctrl+L clears the screen (restore default readline binding)
 bind '"\C-l": clear-screen'
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
