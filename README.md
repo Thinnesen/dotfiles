@@ -13,9 +13,8 @@ Follow these in order on a bare Windows 11 machine.
 ### 1. Windows side
 
 1. Install WSL from an elevated PowerShell: `wsl --install` (installs Ubuntu by default), then reboot and create your UNIX user.
-2. Optional Windows apps: `winget import windows/winget-apps.json` restores the exported Windows app list (see `windows/`).
-3. Install the FiraCode Nerd Font on Windows (used by the terminal and starship glyphs).
-4. Windows Terminal color scheme: add `windows/windows-terminal/catppuccin-mocha.json` contents to the WT `settings.json` schemes array and assign it to the WSL profile. This file is reference only; WT settings live on the Windows side and are not symlinked.
+2. Install the FiraCode Nerd Font on Windows (used by the terminal and starship glyphs).
+3. Windows Terminal color scheme: add `windows/windows-terminal/catppuccin-mocha.json` contents to the WT `settings.json` schemes array and assign it to the WSL profile. This file is reference only; WT settings live on the Windows side and are not symlinked.
 
 ### 2. Inside WSL
 
@@ -109,7 +108,7 @@ Credential checklist after install (same as WSL, manual on purpose):
 
 These pieces are Windows/WSL-only and are skipped or inert on a Mac; everything else applies cleanly.
 
-1. The `windows/` folder (Windows Terminal scheme, winget export) is reference material for the Windows host only.
+1. The `windows/` folder (Windows Terminal scheme) is reference material for the Windows host only.
 2. The Brewfile's `winget` lines are Windows apps. brew bundle only acts on them under WSL and skips them on macOS, so `brew bundle` will not die on them.
 3. The Brewfile's `go`, `uv`, and `npm` lines need that package manager on PATH; step 4 above covers go and uv, and node comes from the Brewfile itself before the npm lines run. Missing managers cause a skip warning, not a hard failure.
 4. `.bashrc`'s hand-off to linuxbrew zsh is guarded by a linuxbrew path check and does nothing on macOS (the default login shell is already zsh). The rest of `.bashrc` works if bash is ever used.
